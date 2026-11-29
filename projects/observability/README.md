@@ -33,3 +33,9 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Span latency
+
+`latency_ms` sums span durations. `span_latency_p99_ms` reports the nearest-rank 99th percentile of span durations, or null for an empty trace. Missing durations retain the existing zero default. Neither metric measures elapsed trace time when spans overlap.
+
+Explore synthetic traces in the [Kaggle notebook](kaggle_span_latency.ipynb) or deploy the [Hugging Face Space demo](hugging-face-space.md).

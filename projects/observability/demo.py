@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+from math import ceil
+
+
 def run_pipeline(spans: list[dict]) -> dict:
-    latency = sum(int(s.get("latency_ms", 0)) for s in spans)
+    latencies = sorted(int(span.get("latency_ms", 0)) for span in spans)
+    latency = sum(latencies)
+    p99 = latencies[ceil(0.99 * len(latencies)) - 1] if latencies else None
     tokens = sum(int(s.get("tokens", 0)) for s in spans)
     errors = [s for s in spans if s.get("status") == "error"]
-    return {"spans": len(spans), "latency_ms": latency, "tokens": tokens, "estimated_cost_usd": round(tokens * 0.000002, 6), "errors": len(errors), "trace_complete": all("name" in s for s in spans)}
+    return {"spans": len(spans), "latency_ms": latency, "span_latency_p99_ms": p99, "tokens": tokens, "estimated_cost_usd": round(tokens * 0.000002, 6), "errors": len(errors), "trace_complete": all("name" in s for s in spans)}
 
 if __name__ == "__main__":
     import json
