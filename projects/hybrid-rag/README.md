@@ -33,3 +33,9 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Answer citations
+
+The demo quotes the top matching passage and cites its source. The `retrieved` field counts all passages with a positive match. If no passage matches, the demo abstains and returns an empty citation list.
+
+Try the [standalone notebook](kaggle_citation_precision.ipynb) or the [Hugging Face Space demo](hugging-face-space.md).
