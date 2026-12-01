@@ -48,3 +48,10 @@ python -m pytest -q
 ## Interactive portfolio
 
 [reethika.in/ai-engineering-lab](https://reethika.in/ai-engineering-lab)
+
+
+## Learning series
+
+### [AI for Everyone — Kids & Non-Technical Learners](learning-series/ai-for-everyone/README.md)
+
+Ten plain-language lessons and five zero-dependency Python experiments covering rules versus learning, labeled examples, similarity, next-token generation, responsible AI, privacy, bias, verification, and human review. The interactive companion is published at [reethika.in/ai-for-everyone](https://reethika.in/ai-for-everyone).
