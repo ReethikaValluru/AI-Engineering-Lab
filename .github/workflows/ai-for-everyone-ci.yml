@@ -1,0 +1,27 @@
+name: ai-for-everyone-ci
+on:
+  push:
+    paths:
+      - 'learning-series/ai-for-everyone/**'
+      - '.github/workflows/ai-for-everyone-ci.yml'
+  pull_request:
+    paths:
+      - 'learning-series/ai-for-everyone/**'
+      - '.github/workflows/ai-for-everyone-ci.yml'
+
+jobs:
+  verify-learning-labs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: learning-series/ai-for-everyone
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all five teaching labs
+        run: |
+          for lab in examples/*.py; do python "$lab"; done
+      - name: Run contract tests
+        run: python -m unittest discover -s tests -v
