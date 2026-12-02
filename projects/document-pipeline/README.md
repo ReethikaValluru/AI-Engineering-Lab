@@ -33,3 +33,15 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Inspect source locations
+
+Each entry in `blocks` contains its one-based page and source line, plus the
+trimmed text. Form feeds separate pages. Blank lines produce no blocks but
+still count toward source line numbers. The existing zero-based
+`reading_order` list indexes `blocks`.
+
+- Import `kaggle_document_provenance.ipynb` and run all cells. It uses synthetic
+  documents and requires only Python.
+- For a Gradio Space, copy `app.py` and `demo.py` to its root and use
+  `hugging-face-space.md` as its root `README.md`.
