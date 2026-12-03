@@ -33,3 +33,7 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+The reference demo ranks all cached queries by Jaccard token similarity. Equal scores pick the alphabetically first key. Queries with no overlapping tokens always miss.
+
+Try the [Kaggle threshold sweep](kaggle_cache_thresholds.ipynb) or the [Hugging Face Space demo](hugging-face-space.md).

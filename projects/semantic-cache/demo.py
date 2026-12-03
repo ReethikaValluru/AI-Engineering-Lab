@@ -2,14 +2,34 @@
 
 from __future__ import annotations
 
+CACHED_RESPONSES = {
+    "reset account password": "Open Settings > Security > Reset password.",
+    "download billing invoice": "Open Billing > Invoices > Download.",
+}
+
+
+def _tokens(text: str) -> set[str]:
+    return set(text.lower().replace("?", "").split())
+
+
 def run_pipeline(query: str, threshold: float = 0.72) -> dict:
-    cached = {"reset account password": "Open Settings > Security > Reset password."}
-    def vector(text: str) -> set[str]: return set(text.lower().replace("?", "").split())
-    q = vector(query)
-    key = next(iter(cached))
-    k = vector(key)
-    similarity = len(q & k) / max(1, len(q | k))
-    return {"hit": similarity >= threshold, "similarity": round(similarity, 3), "response": cached[key] if similarity >= threshold else None, "saved_tokens": 42 if similarity >= threshold else 0}
+    query_tokens = _tokens(query)
+
+    def similarity(key: str) -> float:
+        key_tokens = _tokens(key)
+        return len(query_tokens & key_tokens) / len(query_tokens | key_tokens)
+
+    # Break equal-score ties by key so insertion order cannot change the answer.
+    score, key = min((-similarity(key), key) for key in CACHED_RESPONSES)
+    score = -score
+    hit = bool(query_tokens) and score > 0 and score >= threshold
+    return {
+        "hit": hit,
+        "similarity": round(score, 3),
+        "response": CACHED_RESPONSES[key] if hit else None,
+        "saved_tokens": 42 if hit else 0,
+    }
+
 
 if __name__ == "__main__":
     import json
