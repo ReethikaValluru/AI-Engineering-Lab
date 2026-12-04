@@ -33,3 +33,12 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Reproducible sampling
+
+Each call uses a local random generator. The same seed and row count reproduce
+the same records without changing the caller's random stream.
+
+Import `kaggle_seed_isolation.ipynb` for a standalone Python exercise. For a
+Gradio Space, copy `app.py` and `demo.py` to its root and use
+`hugging-face-space.md` as its `README.md`.
