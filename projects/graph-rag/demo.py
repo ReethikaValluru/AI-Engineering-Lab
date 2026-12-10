@@ -7,8 +7,12 @@ class KnowledgeGraph:
         self.facts: dict[str, list[str]] = defaultdict(list)
 
     def add_fact(self, subject: str, relation: str, object_: str) -> None:
-        self.edges[subject].add(object_); self.edges[object_].add(subject)
-        self.facts[subject].append(f"{subject} {relation} {object_}")
+        self.edges[subject].add(object_)
+        self.edges[object_].add(subject)
+        fact = f"{subject} {relation} {object_}"
+        self.facts[subject].append(fact)
+        if subject != object_:
+            self.facts[object_].append(fact)
 
     def neighborhood(self, start: str, depth: int = 2) -> list[str]:
         seen, queue, facts = {start}, deque([(start, 0)]), []
