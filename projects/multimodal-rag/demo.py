@@ -13,19 +13,28 @@ def tokens(value: str) -> set[str]:
 
 def rank(query: str, assets: list[Asset], k: int = 60) -> list[tuple[Asset, float]]:
     q = tokens(query)
-    text_rank = sorted(assets, key=lambda a: len(q & tokens(a.text)), reverse=True)
-    image_rank = sorted(assets, key=lambda a: len(q & set(a.visual_labels)), reverse=True)
-    scores = {a.asset_id: 0.0 for a in assets}
-    for ordered in (text_rank, image_rank):
-        for i, asset in enumerate(ordered, 1):
-            scores[asset.asset_id] += 1 / (k + i)
-    return sorted(((a, scores[a.asset_id]) for a in assets), key=lambda x: x[1], reverse=True)
+    text_matches = [(asset, len(q & tokens(asset.text))) for asset in assets]
+    visual_matches = [
+        (asset, len(q & tokens(" ".join(asset.visual_labels)))) for asset in assets
+    ]
+    fused = {}
+    for matches in (text_matches, visual_matches):
+        matching = [(asset, count) for asset, count in matches if count > 0]
+        ordered = sorted(matching, key=lambda item: (-item[1], item[0].asset_id))
+        for position, (asset, _) in enumerate(ordered, 1):
+            fused[asset] = fused.get(asset, 0.0) + 1 / (k + position)
+    return sorted(fused.items(), key=lambda item: (-item[1], item[0].asset_id))
+
 
 def answer(query: str, assets: list[Asset]) -> dict:
     hits = rank(query, assets)[:2]
-    return {"answer": "Evidence found across text and visual metadata.",
-            "citations": [a.asset_id for a, _ in hits],
-            "scores": [round(score, 4) for _, score in hits]}
+    message = "Matching evidence found." if hits else "No matching evidence found."
+    return {
+        "answer": message,
+        "citations": [asset.asset_id for asset, _ in hits],
+        "scores": [round(score, 4) for _, score in hits],
+    }
+
 
 if __name__ == "__main__":
     corpus = [Asset("fig-01", "Crack propagation after cyclic loading", ("microscope", "crack", "steel")),
