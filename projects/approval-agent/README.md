@@ -33,3 +33,14 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Proposal checkpoints
+
+The reference demo derives a stable checkpoint identifier from the exact
+goal, state and proposed tool using SHA-256. A different proposal gets a
+different identifier. Real approval records also need a unique execution
+identifier, persisted state and authenticated approval.
+
+Import `kaggle_proposal_checkpoints.ipynb` to compare synthetic proposals.
+For a Gradio Space, copy `app.py` and `demo.py` to the root and use
+`hugging-face-space.md` as its `README.md`.
