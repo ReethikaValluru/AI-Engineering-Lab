@@ -17,7 +17,15 @@ class Agent:
         if tool.risk == "high" and not self.approve(tool):
             self.trace.append({"tool": name, "status": "blocked"})
             raise PermissionError(f"Approval required for {name}")
-        result = tool.handler(**arguments)
+        try:
+            result = tool.handler(**arguments)
+        except Exception as error:
+            self.trace.append({
+                "tool": name,
+                "status": "error",
+                "error_type": type(error).__name__,
+            })
+            raise
         self.trace.append({"tool": name, "arguments": arguments, "status": "ok"})
         return result
 
