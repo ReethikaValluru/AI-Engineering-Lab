@@ -33,3 +33,12 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Empty and active batches
+
+An empty prompt list reports zero throughput and a null time to first token.
+Active batches report simulated values from the reference calculation.
+
+Import `kaggle_idle_batch.ipynb` to compare both cases. For a Gradio Space,
+copy `app.py` and `demo.py` to the root and use `hugging-face-space.md` as
+`README.md`.

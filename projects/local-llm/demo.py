@@ -5,8 +5,8 @@ from __future__ import annotations
 def run_pipeline(prompts: list[str], gpu_memory_gb: int = 24) -> dict:
     token_counts = [max(1, len(p) // 4) for p in prompts]
     batch = min(len(prompts), max(1, gpu_memory_gb // 4))
-    throughput = round(46.0 + batch * 7.5, 1)
-    return {"model": "local-8b-awq", "batch_size": batch, "input_tokens": sum(token_counts), "tokens_per_second": throughput, "ttft_ms": 214, "kv_cache_utilization": round(min(0.95, sum(token_counts) / 1000), 3)}
+    throughput = round(46.0 + batch * 7.5, 1) if batch else 0.0
+    return {"model": "local-8b-awq", "batch_size": batch, "input_tokens": sum(token_counts), "tokens_per_second": throughput, "ttft_ms": 214 if batch else None, "kv_cache_utilization": round(min(0.95, sum(token_counts) / 1000), 3)}
 
 if __name__ == "__main__":
     import json
