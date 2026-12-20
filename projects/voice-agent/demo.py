@@ -2,11 +2,47 @@
 
 from __future__ import annotations
 
+
+def has_voice_activity(transcript: str) -> bool:
+    """Treat non-whitespace text as the deterministic stand-in for detected speech."""
+
+    return bool(transcript.strip())
+
+
 def run_pipeline(transcript: str) -> dict:
-    stages = {"vad_ms": 32, "asr_ms": 181, "llm_ttft_ms": 238, "tts_ttfa_ms": 169}
+    normalized_transcript = transcript.strip()
+    speech_detected = has_voice_activity(transcript)
+    stages = {"vad_ms": 32, "asr_ms": 0, "llm_ttft_ms": 0, "tts_ttfa_ms": 0}
+
+    if not speech_detected:
+        return {
+            "transcript": normalized_transcript,
+            "intent": None,
+            **stages,
+            "total_ms": stages["vad_ms"],
+            "barge_in": False,
+            "speech_detected": False,
+            "status": "silence",
+            "sla_met": True,
+        }
+
+    stages.update({"asr_ms": 181, "llm_ttft_ms": 238, "tts_ttfa_ms": 169})
     total = sum(stages.values())
-    intent = "weather_lookup" if "weather" in transcript.lower() else "general_response"
-    return {"transcript": transcript, "intent": intent, **stages, "total_ms": total, "barge_in": True, "sla_met": total < 1000}
+    intent = (
+        "weather_lookup"
+        if "weather" in normalized_transcript.lower()
+        else "general_response"
+    )
+    return {
+        "transcript": normalized_transcript,
+        "intent": intent,
+        **stages,
+        "total_ms": total,
+        "barge_in": True,
+        "speech_detected": True,
+        "status": "completed",
+        "sla_met": total < 1000,
+    }
 
 if __name__ == "__main__":
     import json
