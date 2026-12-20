@@ -21,7 +21,13 @@ class Reviewer(ast.NodeVisitor):
         self.generic_visit(node)
 
 def review(source: str) -> list[dict]:
-    tree = ast.parse(source); reviewer = Reviewer(); reviewer.visit(tree)
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as error:
+        return [asdict(Finding("PY000", error.lineno or 1, "high",
+                               f"Cannot parse Python: {error.msg}"))]
+    reviewer = Reviewer()
+    reviewer.visit(tree)
     return [asdict(f) for f in reviewer.findings]
 
 if __name__ == "__main__":
