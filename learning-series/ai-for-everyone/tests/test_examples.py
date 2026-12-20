@@ -36,6 +36,28 @@ class LearningSeriesTests(unittest.TestCase):
         module = load("05_responsible_ai_audit.py")
         self.assertFalse(module.audit({"privacy": True})["ready"])
 
+    def test_recommendation_variety(self):
+        module = load("06_book_recommendations.py")
+        interests = {"space", "mystery"}
+        ordinary = module.recommend(interests, limit=2)
+        varied = module.recommend(interests, limit=2, diverse=True)
+        self.assertEqual([x["title"] for x in ordinary], ["Moon Mystery", "Rocket Riddle"])
+        self.assertEqual([x["title"] for x in varied], ["Moon Mystery", "Star Map"])
+        self.assertEqual(varied[1]["matched_tags"], ["space"])
+
+    def test_recommendation_excludes_seen_and_irrelevant(self):
+        module = load("06_book_recommendations.py")
+        results = module.recommend({"space"}, {"Moon Mystery"}, limit=10, diverse=True)
+        self.assertEqual({x["title"] for x in results}, {"Rocket Riddle", "Star Map"})
+        self.assertTrue(all(x["score"] > 0 for x in results))
+
+    def test_recommendation_empty_and_limits(self):
+        module = load("06_book_recommendations.py")
+        self.assertEqual(module.recommend(set()), [])
+        self.assertEqual(module.recommend({"space"}, limit=0), [])
+        with self.assertRaises(ValueError):
+            module.recommend({"space"}, limit=-1)
+
 
 if __name__ == "__main__":
     unittest.main()
