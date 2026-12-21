@@ -33,3 +33,15 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Numeric evidence check
+
+A claim goes to review when a written number is absent from the supplied
+evidence. The report lists those values in `missing_numbers`. Decimal points
+inside numbers stay in the same claim. Matching uses literal written forms,
+so `2.50` and `2.5` differ. A matching number anywhere in the evidence does
+not establish that it refers to the same fact.
+
+Import `kaggle_numeric_claims.ipynb` to run the synthetic examples without
+dependencies. For a Gradio Space, copy `app.py` and `demo.py` into the Space
+and use `hugging-face-space.md` as its root `README.md`.
