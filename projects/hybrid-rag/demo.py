@@ -14,7 +14,13 @@ def run_pipeline(query: str) -> dict:
         reverse=True,
     )
     evidence = [{"source": s, "text": t, "score": score} for score, s, t in ranked if score]
-    return {"query": query, "answer": evidence[0]["text"] if evidence else "Insufficient evidence.", "citations": [e["source"] for e in evidence], "retrieved": len(evidence)}
+    best = evidence[0] if evidence else None
+    return {
+        "query": query,
+        "answer": best["text"] if best else "Insufficient evidence.",
+        "citations": [best["source"]] if best else [],
+        "retrieved": len(evidence),
+    }
 
 def tokenize(text: str) -> list[str]:
     import re
