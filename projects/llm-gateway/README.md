@@ -33,3 +33,14 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Compare routing budgets
+
+Both the primary route and the fallback must support the task and meet the
+latency budget. When no candidate qualifies, the route, fallback, and
+estimated cost are null. The demo uses a fixed catalogue of estimates and
+does not send requests to any model.
+
+Import `kaggle_routing_budgets.ipynb` and run both code cells. For a Gradio
+Space, place `app.py` and `demo.py` in its root and use
+`hugging-face-space.md` as its `README.md`.
