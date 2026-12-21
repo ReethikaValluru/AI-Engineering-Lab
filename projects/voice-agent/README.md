@@ -33,3 +33,13 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Try transcript routing
+
+The reference router checks for the whole word “weather” regardless of case.
+It handles punctuation next to the word and does not match “weatherproof”.
+This keyword rule can still match unrelated sentences that mention weather.
+
+Import `kaggle_voice_intents.ipynb` to run synthetic examples. For a Gradio
+Space, copy `app.py` and `demo.py` to the Space root and use
+`hugging-face-space.md` as its `README.md`.
