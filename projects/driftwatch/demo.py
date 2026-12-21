@@ -20,8 +20,25 @@ def population_stability_index(reference: list[float], current: list[float], bin
     expected, actual = _distribution(reference, cuts), _distribution(current, cuts)
     return sum((a - e) * math.log(a / e) for e, a in zip(expected, actual))
 
-def report(reference: list[float], current: list[float]) -> dict:
+def report(
+    reference: list[float], current: list[float], minimum_samples: int = 20
+) -> dict:
+    if (
+        not isinstance(minimum_samples, int)
+        or isinstance(minimum_samples, bool)
+        or minimum_samples < 1
+    ):
+        raise ValueError("minimum_samples must be a positive integer.")
     psi = population_stability_index(reference, current)
+    sample_sizes = {"reference": len(reference), "current": len(current)}
+    if min(sample_sizes.values()) < minimum_samples:
+        return {
+            "psi": round(psi, 4),
+            "status": "insufficient_data",
+            "retrain_recommended": False,
+            "sample_sizes": sample_sizes,
+            "minimum_samples": minimum_samples,
+        }
     level = "stable" if psi < .1 else "watch" if psi < .25 else "drifted"
     return {"psi": round(psi, 4), "status": level, "retrain_recommended": level == "drifted"}
 
