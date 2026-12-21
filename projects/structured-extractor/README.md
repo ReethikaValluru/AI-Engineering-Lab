@@ -33,3 +33,16 @@ python -m unittest -v test_demo.py
 ## Production hardening
 
 Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+
+## Invoice amount demo
+
+The reference parser accepts unsigned amounts such as `819.40`, `1,234.56`,
+and `0` after EUR, USD, or INR. It uses a period as the decimal separator,
+commas only for groups of three digits, and at most two decimal digits.
+Separate the amount from any following text or punctuation with whitespace.
+Malformed amounts leave the amount field empty and mark the record invalid.
+
+- Import `kaggle_invoice_amounts.ipynb` as a Kaggle notebook and run all cells.
+  The synthetic examples run without a dataset or network access.
+- For a Gradio Space, copy `demo.py` and `app.py` to its root and use
+  `hugging-face-space.md` as the root `README.md`.
