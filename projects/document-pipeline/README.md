@@ -1,20 +1,17 @@
 # DocFusion
 
-**Document AI** reference implementation with a deterministic execution harness, typed data contracts, production architecture, acceptance criteria, and zero-credential local verification.
+**Document AI** reference implementation with deterministic, page-aware parsing and structured Markdown-table extraction.
 
-## Architecture
+## Improvement
 
-1. quality classifier
-2. OCR/layout
-3. table extraction
-4. reading-order graph
-5. semantic export
+The original demo counted every pipe-delimited row as a separate table. DocFusion now groups consecutive rows with matching column counts into one table block. It returns:
 
-## API contract
+- headers and data rows;
+- source page and starting line;
+- stable block IDs in reading order;
+- coverage based on represented non-empty source lines.
 
-`POST /v1/documents/parse`
-
-The executable reference exposes `run_pipeline(document: str) -> dict`. The deterministic adapter isolates core orchestration semantics; replace in-memory primitives with the production services defined above without changing the contract.
+Isolated pipe-heavy text and mismatched rows remain text instead of becoming misleading tables.
 
 ## Working demo
 
@@ -23,13 +20,25 @@ python demo.py
 python -m unittest -v test_demo.py
 ```
 
-## Acceptance metrics
+```python
+from demo import run_pipeline
 
-- OCR CER
-- table TEDS
-- layout mAP
-- coverage
+result = run_pipeline("| Item | Qty |\n|---|---:|\n| Bolts | 12 |")
+assert result["tables"] == 1
+assert result["table_blocks"][0]["rows"] == [["Bolts", "12"]]
+```
+
+## API contract
+
+`run_pipeline(document: str) -> dict`
+
+## Platform-ready examples
+
+- [Kaggle notebook](kaggle/docfusion_table_grouping.ipynb): compares row counting with structured table grouping.
+- [Hugging Face Space](hf_space/): Gradio interface for pasting a synthetic document and inspecting its layout.
+
+These are reusable drafts until published to confirmed writable Kaggle and Hugging Face targets.
 
 ## Production hardening
 
-Instrument OpenTelemetry spans, enforce schema validation and tenant isolation, add bounded retries and circuit breakers, persist versioned artifacts, execute adversarial evaluation, and gate promotion on statistical thresholds.
+Add escaped-pipe parsing, merged-cell support, OCR coordinates, confidence scores, schema inference, document-size limits, and adversarial layout tests before production use.
