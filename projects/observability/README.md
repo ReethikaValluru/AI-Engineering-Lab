@@ -23,6 +23,13 @@ python demo.py
 python -m unittest -v test_demo.py
 ```
 
+The result includes `stage_breakdown` with span counts, summed latency, tokens, and errors grouped by trimmed span name. Missing or blank names appear in a group with `name: null`. Groups are ordered by descending summed latency, then by name. Summed latency measures recorded work. Overlapping spans can make this total longer than wall-clock time.
+
+## Platform drafts
+
+- [Kaggle notebook](kaggle/stage_breakdown.ipynb) uses synthetic spans and runs offline.
+- [Hugging Face Space](hf_space/) runs the same pipeline with selectable synthetic traces.
+
 ## Acceptance metrics
 
 - trace completeness
