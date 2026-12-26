@@ -2,11 +2,35 @@
 
 from __future__ import annotations
 
+
 def run_pipeline(spans: list[dict]) -> dict:
-    latency = sum(int(s.get("latency_ms", 0)) for s in spans)
-    tokens = sum(int(s.get("tokens", 0)) for s in spans)
-    errors = [s for s in spans if s.get("status") == "error"]
-    return {"spans": len(spans), "latency_ms": latency, "tokens": tokens, "estimated_cost_usd": round(tokens * 0.000002, 6), "errors": len(errors), "trace_complete": all("name" in s for s in spans)}
+    stages: dict[str | None, dict] = {}
+    for span in spans:
+        name = span.get("name")
+        stage = name.strip() if isinstance(name, str) and name.strip() else None
+        totals = stages.setdefault(
+            stage, {"name": stage, "spans": 0, "latency_ms": 0, "tokens": 0, "errors": 0}
+        )
+        totals["spans"] += 1
+        totals["latency_ms"] += int(span.get("latency_ms", 0))
+        totals["tokens"] += int(span.get("tokens", 0))
+        totals["errors"] += span.get("status") == "error"
+
+    breakdown = sorted(
+        stages.values(), key=lambda stage: (-stage["latency_ms"], stage["name"] or "")
+    )
+    latency = sum(stage["latency_ms"] for stage in breakdown)
+    tokens = sum(stage["tokens"] for stage in breakdown)
+    return {
+        "spans": len(spans),
+        "latency_ms": latency,
+        "tokens": tokens,
+        "estimated_cost_usd": round(tokens * 0.000002, 6),
+        "errors": sum(stage["errors"] for stage in breakdown),
+        "trace_complete": all("name" in span for span in spans),
+        "stage_breakdown": breakdown,
+    }
+
 
 if __name__ == "__main__":
     import json
