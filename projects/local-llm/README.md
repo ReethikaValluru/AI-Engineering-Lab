@@ -23,6 +23,15 @@ python demo.py
 python -m unittest -v test_demo.py
 ```
 
+The simulator takes prompts in order up to its batch capacity. `input_tokens`
+counts all submitted prompts, `active_input_tokens` counts only the prompts
+in the current batch, and `queued_prompts` counts prompts beyond that batch.
+The cache utilization estimate uses active tokens only.
+
+Import [the batch capacity notebook](kaggle/batch_capacity.ipynb) to compare
+two simulated GPU memory settings. The [Space source](hf_space/README.md)
+lets you try the same comparison interactively with synthetic inputs.
+
 ## Acceptance metrics
 
 - TTFT
