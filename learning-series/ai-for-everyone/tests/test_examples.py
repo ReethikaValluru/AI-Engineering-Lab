@@ -1,5 +1,6 @@
 import importlib.util
 from pathlib import Path
+import random
 import unittest
 
 ROOT = Path(__file__).parents[1] / "examples"
@@ -31,6 +32,29 @@ class LearningSeriesTests(unittest.TestCase):
         module = load("04_tiny_text_generator.py")
         model = module.learn_pairs(["ai helps people", "people check answers"])
         self.assertEqual(module.generate(model, seed=3), module.generate(model, seed=3))
+
+    def test_generator_greedy_uses_frequency_and_keeps_first_observed_ties(self):
+        module = load("04_tiny_text_generator.py")
+        model = module.learn_pairs(["we pack hats", "we pack books", "we pack books"])
+        self.assertEqual(module.generate(model, strategy="greedy"), "we pack books")
+        tied = module.learn_pairs(["we pack hats", "we pack books"])
+        self.assertEqual(module.generate(tied, strategy="greedy"), "we pack hats")
+        self.assertEqual(module.generate(model, strategy="greedy", limit=1), "we")
+
+    def test_generator_sampling_keeps_global_random_state_untouched(self):
+        module = load("04_tiny_text_generator.py")
+        model = module.learn_pairs(["we pack hats", "we pack books", "we pack books"])
+        state = random.getstate()
+        try:
+            self.assertEqual(module.generate(model, seed=0), "we pack hats")
+            self.assertEqual(random.getstate(), state)
+        finally:
+            random.setstate(state)
+
+    def test_generator_rejects_unknown_strategy(self):
+        module = load("04_tiny_text_generator.py")
+        with self.assertRaisesRegex(ValueError, "strategy"):
+            module.generate({}, strategy="unknown")
 
     def test_audit_blocks_missing_control(self):
         module = load("05_responsible_ai_audit.py")
