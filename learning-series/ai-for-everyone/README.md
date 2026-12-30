@@ -25,6 +25,22 @@ python -m unittest discover -s tests -v
 
 No API key, GPU, cloud account, or third-party package is required.
 
+### Compare two ways to pick the next word
+
+```bash
+python examples/04_tiny_text_generator.py --strategy sample --seed 0
+python examples/04_tiny_text_generator.py --strategy greedy
+```
+
+Sampling draws from the observed words, so a word seen twice has twice the
+chance of one seen once. Greedy mode picks the most frequent word at each step
+and breaks ties by first appearance in the training examples.
+
+Try the [offline notebook](kaggle/next_word_choices.ipynb) or reuse the
+[Gradio Space draft](hf_space/README.md). The same ideas are explained in
+[Pick the Front-Runner Each Time](https://reethika.in/ai-for-everyone#always-pick-the-highest-scoring-word)
+and [Give Likely Words More Tickets](https://reethika.in/ai-for-everyone#draw-a-word-from-weighted-tickets).
+
 ## Website
 
 Interactive explanations and activities: [reethika.in/ai-for-everyone](https://reethika.in/ai-for-everyone)
