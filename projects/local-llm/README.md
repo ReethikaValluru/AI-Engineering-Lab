@@ -20,8 +20,16 @@ The executable reference exposes `run_pipeline(prompts: list[str], gpu_memory_gb
 
 ```bash
 python demo.py
+python scheduler.py
 python -m unittest -v test_demo.py
 ```
+
+The scheduling demo takes one request from each nonempty queue per round.
+It keeps arrival order within each queue and leaves the supplied lists intact.
+It works on a fixed snapshot and illustrates dispatch order on a shared server.
+The [website lesson](https://reethika.in/ai-for-everyone#take-turns-across-separate-queues)
+walks through the same idea. Try the [offline notebook](kaggle/fair_request_order.ipynb)
+or reuse the [Gradio Space draft](hf_space/README.md).
 
 ## Acceptance metrics
 
