@@ -20,8 +20,17 @@ The executable reference exposes `run_pipeline(text: str) -> dict`. The determin
 
 ```bash
 python demo.py
+python benchmark.py
 python -m unittest -v test_demo.py
 ```
+
+The benchmark compares the keyword demo with a baseline that always guesses
+the common category. It reports overall accuracy and F1 for each label. Macro F1 gives
+each label equal weight, including labels that appear only in the predictions.
+The synthetic ticket scores illustrate the measures on a small example.
+
+Try the [offline notebook](kaggle/rare_ticket_metrics.ipynb) or reuse the
+[Gradio Space draft](hf_space/README.md).
 
 ## Acceptance metrics
 
